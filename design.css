@@ -1,0 +1,194 @@
+/* ---------- Colors in one place (easy to change later) ---------- */
+:root {
+  --green: #1db954;
+  --green-hover: #1ed760;
+  --black: #121212;
+  --card: #181818;
+  --card-hover: #282828;
+  --text: #ffffff;
+  --text-muted: #b3b3b3;
+}
+
+/* ---------- Basic page setup ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1f1f1f 0%, var(--black) 40%);
+  color: var(--text);
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 720px;
+  padding: 48px 20px 24px;
+  text-align: center;
+}
+
+/* ---------- Header ---------- */
+.tag {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(29, 185, 84, 0.15);
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 6vw, 48px);
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* ---------- Mood buttons ---------- */
+.moods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 32px 0;
+}
+
+.mood-btn {
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--card);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.mood-btn:hover {
+  background: var(--card-hover);
+  border-color: var(--green);
+  transform: translateY(-3px);
+}
+
+.mood-btn:active {
+  transform: scale(0.96);
+}
+
+/* The button of the mood you picked */
+.mood-btn.active {
+  background: var(--green);
+  color: #000;
+}
+
+.mood-btn.active:hover {
+  background: var(--green-hover);
+}
+
+/* ---------- Result card ---------- */
+.result {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 24px;
+  min-height: 120px;
+  transition: background 0.2s;
+}
+
+.result:hover {
+  background: #1c1c1c;
+}
+
+.placeholder {
+  color: var(--text-muted);
+  margin: 32px 0;
+}
+
+.result h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.result .desc {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+}
+
+.result iframe {
+  display: block;
+  width: 100%;
+  height: 352px;
+  border: 0;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+/* Fade-in animation each time a new playlist shows */
+.fade-in {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Action buttons inside the result ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn {
+  padding: 12px 26px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn-green {
+  background: var(--green);
+  color: #000;
+  border: none;
+}
+
+.btn-green:hover {
+  background: var(--green-hover);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--text-muted);
+}
+
+.btn-outline:hover {
+  border-color: var(--text);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: auto;
+  padding: 24px;
+  color: var(--text-muted);
+  font-size: 14px;
+}

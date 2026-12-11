@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Playlist Picker</title>
+  <link rel="stylesheet" href="design.css">
+</head>
+<body>
+  <main class="container">
+
+    <header>
+      <p class="tag">🎧 Mood Playlist Picker</p>
+      <h2>Indescisive lads, welcome home!</h2>
+      <p class="subtitle">Pick a mood and get a Spotify playlist to match.</p>
+    </header>
+
+    <!-- Mood buttons: data-mood must match a key in script.js -->
+    <section class="moods">
+      <button class="mood-btn" data-mood="celebration">😄 celebration</button>
+      <button class="mood-btn" data-mood="theloveeffect">😢 the loveeffect</button>
+      <button class="mood-btn" data-mood="procastinationcore">🎯 procastinationcore</button>
+      <button class="mood-btn" data-mood="energeticass">💪 energeticass</button>
+      <button class="mood-btn" data-mood="sleepyyy">😌 sleepyyy</button>
+    </section>
+
+    <!-- JavaScript fills this box with the playlist -->
+    <section id="result" class="result">
+      <p class="placeholder">Your playlist will show up here ↑</p>
+    </section>
+
+  </main>
+
+  <footer>Made with HTML, CSS &amp; JavaScript</footer>
+
+  <script src="logic.js"></script>
+</body>
+</html>
